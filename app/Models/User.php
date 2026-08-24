@@ -9,7 +9,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
-{
+{   
+    public function clinics()
+    {
+    return $this->belongsToMany(Clinic::class, 'clinic_user')
+        ->withPivot('role', 'active', 'starts_at', 'ends_at')
+        ->withTimestamps();
+    }
+    
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
